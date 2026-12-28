@@ -54,7 +54,7 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function hm(h){const H=Math.floor(h),M=Math.round((h-H)*60+1e-9);
+<script>function hm(h){if(!isFinite(h))return 'check inputs';const H=Math.floor(h),M=Math.round((h-H)*60+1e-9);
 return H+' h '+String(M).padStart(2,'0')+' min';}
 function calc(){const extr=num('vol')*1000/Math.max(num('flow'),0.01)/3600;
 $('extr').textContent=hm(extr);
