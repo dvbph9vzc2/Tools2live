@@ -67,7 +67,7 @@
 <script>function calc(){let shares=num('shares'),dps=num('dps');
 $('yield').textContent=num('price')?fmtN(dps/num('price')*100,2)+'%':'—';
 $('income').textContent=fmt$(shares*dps);
-for(let y=0;y<num('years');y++){shares+=shares*dps/num('price');
+for(let y=0;y<Math.min(Math.max(num('years'),0),200);y++){shares+=shares*dps/num('price');
 dps*=1+num('growth')/100;}
 $('future').textContent=fmt$(shares*dps);}
 onInput(calc);</script>

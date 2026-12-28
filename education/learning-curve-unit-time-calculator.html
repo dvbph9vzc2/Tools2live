@@ -54,6 +54,6 @@ Method: exponent b is log base 2 of the entered learning rate as a fraction; uni
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc505a(){var t1=num('lc505T1'),lr=num('lc505LR')/100,n=Math.max(1,Math.round(num('lc505N')));var b=lr>0?Math.log(lr)/Math.log(2):0;var unit=t1*Math.pow(n,b),cum=0;for(var i=1;i<=n;i++){cum+=t1*Math.pow(i,b);}$('lc505Unit').textContent=fmtN(unit,2);$('lc505Cum').textContent=fmtN(cum,2);$('lc505Avg').textContent=fmtN(cum/n,2);$('lc505Exp').textContent=fmtN(b,4);$('lc505Second').textContent=fmtN(t1*lr,2);$('lc505Saved').textContent=fmtN(t1-unit,2);$('lc505Hours').textContent=fmtN(cum/60,2);}onInput(calc505a);calc505a();</script>
+<script>function calc505a(){var t1=num('lc505T1'),lr=num('lc505LR')/100,n=Math.min(100000,Math.max(1,Math.round(num('lc505N'))||1));var b=lr>0?Math.log(lr)/Math.log(2):0;var unit=t1*Math.pow(n,b),cum=0;for(var i=1;i<=n;i++){cum+=t1*Math.pow(i,b);}$('lc505Unit').textContent=fmtN(unit,2);$('lc505Cum').textContent=fmtN(cum,2);$('lc505Avg').textContent=fmtN(cum/n,2);$('lc505Exp').textContent=fmtN(b,4);$('lc505Second').textContent=fmtN(t1*lr,2);$('lc505Saved').textContent=fmtN(t1-unit,2);$('lc505Hours').textContent=fmtN(cum/60,2);}onInput(calc505a);calc505a();</script>
 </body>
 </html>

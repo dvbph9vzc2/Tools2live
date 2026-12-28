@@ -69,7 +69,7 @@
 <script src="/assets/app.js"></script>
 <script>function calc(){let bal=num('bal'),salary=num('salary');
 let contributed=0,matchTotal=0;
-for(let y=0;y<num('years');y++){
+for(let y=0;y<Math.min(Math.max(num('years'),0),200);y++){
 const c=salary*num('contrib')/100,m=salary*num('match')/100;
 contributed+=c+m;matchTotal+=m;
 bal=(bal+c+m)*(1+num('ret')/100);

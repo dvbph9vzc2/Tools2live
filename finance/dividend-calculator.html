@@ -67,7 +67,7 @@
 <script src="/assets/app.js"></script>
 <script>function calc(){let bal=num('inv'),cash=0,yieldNow=num('yield')/100;
 let income=0;
-for(let y=0;y<num('years');y++){income=bal*yieldNow;
+for(let y=0;y<Math.min(Math.max(num('years'),0),200);y++){income=bal*yieldNow;
 if($('drip').value==='1')bal+=income;else cash+=income;
 yieldNow*=1+num('growth')/100;}
 $('income').textContent=fmt$(num('inv')*num('yield')/100);
