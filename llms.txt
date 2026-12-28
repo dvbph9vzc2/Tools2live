@@ -1,10 +1,10 @@
 # Tools2Live
 
-> 34346 free calculators and file tools, most running entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
+> 34512 free calculators and file tools, most running entirely in the browser — no signup, no uploads, no watermarks. Every page shows its formula, method and assumptions; estimates are labeled. The site does not recommend or rank products, services or actions. Health pages give numbers and general information, not medical advice; finance and tax pages are estimates, not financial or tax advice.
 
 ## Categories
 
-- [Money tools](https://tools2live.com/category/finance.html): Pay, loans, mortgages and everyday money math. (15574 tools)
+- [Money tools](https://tools2live.com/category/finance.html): Pay, loans, mortgages and everyday money math. (15628 tools)
 - [PDF & Images tools](https://tools2live.com/category/pdf.html): Convert, merge, split and compress — files never leave your device. (24 tools)
 - [Health tools](https://tools2live.com/category/health.html): BMI, calories and body composition estimates. General information, not medical advice. (118 tools)
 - [Home & DIY tools](https://tools2live.com/category/home.html): Paint, concrete, flooring and mulch — measure once, buy right. (349 tools)
@@ -16,7 +16,7 @@
 - [Real Estate tools](https://tools2live.com/category/real-estate.html): Cap rate, cash flow and rent vs buy. (315 tools)
 - [Travel tools](https://tools2live.com/category/travel.html): Time zones, currency and trip budgets. (42 tools)
 - [Pets tools](https://tools2live.com/category/pets.html): Dog age, feeding and care calculators. (28 tools)
-- [Beauty tools](https://tools2live.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (11474 tools)
+- [Beauty tools](https://tools2live.com/category/beauty.html): Skincare routines, sunscreen, makeup expiry and hair care tools. (11574 tools)
 - [Food & Cooking tools](https://tools2live.com/category/food.html): Dough, coffee ratios and cooking times by weight. (42 tools)
 - [Sports & Outdoors tools](https://tools2live.com/category/sports.html): Golf, baseball, cycling and swimming numbers. (340 tools)
 - [Wedding & Events tools](https://tools2live.com/category/wedding.html): Drink, cake, seating, tent and rental quantities for events. (24 tools)
@@ -98,7 +98,7 @@
 - [Gymnastics tools](https://tools2live.com/category/gymnastics.html): Floor area and apparatus dimension conversion, all-around and team counting-score totals, routine duration, knockout bracket and group rotation counts, points still needed, gym-booking and consumables costs, hall layout and flight-time rotation — formulas and entered assumptions shown, nothing recommended or ranked. (12 tools)
 - [American Football tools](https://tools2live.com/category/american-football.html): Field dimensions, yard-line and first-down distance, field-goal and punt field-position arithmetic, points still needed, game-clock plays remaining, roster snap and practice station rotation, equipment dimension conversion, field-booking and consumables costs and season fixture scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (24 tools)
 - [Wrestling tools](https://tools2live.com/category/wrestling.html): Mat dimensions and area, weight-class conversion, bout duration and score summary, tournament bracket rounds and byes, mat booking and consumables costs, venue layout, practice rotation, body-mass and weight-difference percentages and season scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (12 tools)
-- [Boxing tools](https://tools2live.com/category/boxing.html): Ring dimensions and rope perimeter, glove weight conversion, round clock and scorecard summary, tournament bracket rounds and byes, ring booking and consumables costs, venue layout, training rotation, body-mass and weight-difference percentages and season scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (12 tools)
+- [Boxing tools](https://tools2live.com/category/boxing.html): Ring dimensions and rope perimeter, glove weight conversion, round clock and scorecard summary, tournament bracket rounds and byes, ring booking and consumables costs, venue layout, training rotation, body-mass and weight-difference percentages and season scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (24 tools)
 - [Martial Arts tools](https://tools2live.com/category/martial-arts.html): Dojo mat area and perimeter, belt-rank progression counting, sparring round clock and match score summary, bracket rounds and byes, dojo booking and gear costs, venue layout, class rotation, body-mass and weight-difference percentages and season scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (12 tools)
 - [Bowling tools](https://tools2live.com/category/bowling.html): Lane and approach area, ball speed from distance and time, series target pins, league standings points, bracket rounds and byes, lane booking and equipment costs, venue lane layout, rotation pace, ball weight conversion, pin deck geometry and season scheduling — formulas and entered assumptions shown, nothing recommended or ranked. (24 tools)
 - [Equestrian tools](https://tools2live.com/category/equestrian.html): Horse height in hands, age in human years, blanket sizing, arena footing volume, fencing and pasture arithmetic, water intake and label-rate dose figures, boarding and farrier costs, stall bedding and related-distance strides — formulas and entered assumptions shown, nothing recommended or ranked. (12 tools)
