@@ -54,6 +54,6 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc487g(){ var a=num('tc487Annual'), y=Math.round(num('tc487Years')), e=num('tc487Esc')/100, f=num('tc487OneTime'); var rec=0; for(var k=0;k<y;k++){ rec+=a*Math.pow(1+e,k); } var tcv=rec+f; $('tc487Tcv').textContent=y>0?fmt$2(tcv):'—'; $('tc487Recurring').textContent=y>0?fmt$2(rec):'—'; $('tc487Avg').textContent=y>0?fmt$2(tcv/y):'—'; $('tc487AvgRec').textContent=y>0?fmt$2(rec/y):'—'; $('tc487EscPart').textContent=y>0?fmt$2(rec-a*y):'—'; $('tc487FeeShare').textContent=tcv>0?fmtN(f/tcv*100,1)+'%':'—'; } onInput(calc487g);</script>
+<script>function calc487g(){ var a=num('tc487Annual'), y=Math.round(num('tc487Years')), e=num('tc487Esc')/100, f=num('tc487OneTime'); var rec=y>0?(e===0?a*y:a*(Math.pow(1+e,y)-1)/e):0; var tcv=rec+f; $('tc487Tcv').textContent=y>0?fmt$2(tcv):'—'; $('tc487Recurring').textContent=y>0?fmt$2(rec):'—'; $('tc487Avg').textContent=y>0?fmt$2(tcv/y):'—'; $('tc487AvgRec').textContent=y>0?fmt$2(rec/y):'—'; $('tc487EscPart').textContent=y>0?fmt$2(rec-a*y):'—'; $('tc487FeeShare').textContent=tcv>0?fmtN(f/tcv*100,1)+'%':'—'; } onInput(calc487g);</script>
 </body>
 </html>
