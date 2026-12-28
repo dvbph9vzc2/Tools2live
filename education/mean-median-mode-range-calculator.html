@@ -40,6 +40,31 @@
 <h2 class="sec">How it works</h2>
 <p class='body'>Method: mean = sum / 8; median = average of the 4th and 5th values after sorting; mode = most frequent value, or none if all values are distinct; range = maximum − minimum. Worked check at the defaults: sum 675, mean 84.38, sorted middle pair 85 and 85 for a median of 85, mode 85, range 92 − 72 = 20.</p>
 
+<section>
+<h2>Mean vs median: a worked comparison</h2>
+<p>For the list 4, 7, 7, 9, 12, 15, 22 the mean is 76 ÷ 7 =
+10.86, the median (middle value of the sorted list) is 9, the mode is 7
+(the only repeated value) and the range is 22 − 4 =
+18. The table shows how each summary reacts to changes — the
+reason medians are quoted for incomes and house prices is visible in row two.</p>
+<table><thead><tr><th>Case</th><th>Values</th><th>Mean</th><th>Median</th><th>Range</th></tr></thead>
+<tbody><tr><td>Original list</td><td>4, 7, 7, 9, 12, 15, 22</td><td>10.86</td><td>9</td><td>18</td></tr><tr><td>Largest value replaced by 100</td><td>4, 7, 7, 9, 12, 15, 100</td><td>22.00</td><td>9</td><td>96</td></tr><tr><td>All values doubled</td><td>8, 14, 14, 18, 24, 30, 44</td><td>21.71</td><td>18</td><td>36</td></tr></tbody></table>
+<p>Replacing one value with an outlier moves the mean from 10.86 to 22.00 while
+the median stays at 9. Neither is "the correct average" in the abstract: the
+mean uses every value (right for totals and per-person shares), the median describes
+the typical case (right when extremes would distort the picture).</p>
+<h3>Frequently asked questions</h3>
+<p><strong>What if there are two middle values?</strong> The median is their average;
+for 4, 7, 9, 12 it is (7 + 9) ÷ 2 = 8.</p>
+<p><strong>Can a list have no mode, or two?</strong> Yes — no repeats means no mode;
+two values tied for most frequent means the list is bimodal, which is itself a finding.</p>
+<p><strong>Does the range measure spread well?</strong> Only the extremes; one outlier
+inflates it. Standard deviation uses every value instead.</p>
+<p>Related: <a href="/education/gpa-calculator.html">GPA calculator</a> ·
+<a href="/education/linear-regression-calculator.html">Linear regression calculator</a> ·
+<a href="/education/proportion-calculator.html">Proportion calculator</a></p>
+</section>
+
 <div class="faq"><h2 class="sec">FAQ</h2><h3>Why is the median the average of two values?</h3><p class='body'>With an even count there is no single middle value, so the median averages the two central values after sorting. With eight values those are the 4th and 5th.</p><h3>Can a data set have no mode?</h3><p class='body'>Yes. If every value appears the same number of times, most simply once each, there is no mode. That is a complete result, not an error.</p><h3>Can it have several modes?</h3><p class='body'>Yes. If two or more values tie for the highest frequency, all of them are modes, and the calculator lists each one.</p><h3>Which measure should I report?</h3><p class='body'>That depends on the question. The mean reflects the total shared equally, the median reflects the middle case, and reporting both shows whether extreme values are pulling them apart.</p><h3>Why does one outlier move the mean so much?</h3><p class='body'>Every value contributes to the sum, so an extreme value shifts the total and therefore the mean by its deviation divided by the count. The median only depends on position, so it barely moves.</p><h3>What if I have more or fewer than eight values?</h3><p class='body'>Use the average calculator for a longer list mean, or pad and adjust with care: entering a value twice changes the mean and mode, so only do so when the data really contains it twice.</p><h3>Does the range measure typical spread?</h3><p class='body'>No. It is the full span between the smallest and largest values and is set entirely by those two extremes. Standard deviation uses every value and describes typical deviation.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/education/grade-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>Grade Calculator</b><p>Calculate your weighted course grade from assignments, quizzes and exams with different weights.</p><span class='open'>Open tool →</span></a><a class='tool' href='/education/fraction-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>Fraction Calculator</b><p>Calculate with fractions and see simplified results with decimal equivalents and step explanations.</p><span class='open'>Open tool →</span></a><a class='tool' href='/education/average-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#4f46e5)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9z"/><path d="M6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v5"/></svg></span><span class='tag'>Education</span><br><b>Average Calculator</b><p>Calculate mean, median, mode, range and sum for any list of numbers.</p><span class='open'>Open tool →</span></a></div>
