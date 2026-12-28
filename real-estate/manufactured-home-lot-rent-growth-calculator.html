@@ -54,6 +54,6 @@ Method: cumulative lot rent = sum over entered years of starting monthly rent x 
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc709h(){var rent=num('mh709Rent'),inc=num('mh709Inc')/100,yrs=Math.max(Math.round(num('mh709Years')),0),other=num('mh709Other');var cum=0;for(var y=0;y<yrs;y++){cum+=rent*12*Math.pow(1+inc,y);}var fin=yrs?rent*Math.pow(1+inc,yrs-1):rent;var tot=cum+other*12*yrs;$('mh709Year1').textContent=fmtN(rent*12,0);$('mh709Cum').textContent=fmtN(cum,0);$('mh709Final').textContent=fmtN(fin,2);$('mh709Next').textContent=fmtN(fin*(1+inc),2);$('mh709Total').textContent=fmtN(tot,0);$('mh709Avg').textContent=yrs?fmtN(tot/(yrs*12),2):'—';}onInput(calc709h);</script>
+<script>function calc709h(){var rent=num('mh709Rent'),inc=num('mh709Inc')/100,yrs=Math.max(Math.round(num('mh709Years')),0),other=num('mh709Other');var cum=yrs>0?(inc===0?rent*12*yrs:rent*12*(Math.pow(1+inc,yrs)-1)/inc):0;var fin=yrs?rent*Math.pow(1+inc,yrs-1):rent;var tot=cum+other*12*yrs;$('mh709Year1').textContent=fmtN(rent*12,0);$('mh709Cum').textContent=fmtN(cum,0);$('mh709Final').textContent=fmtN(fin,2);$('mh709Next').textContent=fmtN(fin*(1+inc),2);$('mh709Total').textContent=fmtN(tot,0);$('mh709Avg').textContent=yrs?fmtN(tot/(yrs*12),2):'—';}onInput(calc709h);</script>
 </body>
 </html>

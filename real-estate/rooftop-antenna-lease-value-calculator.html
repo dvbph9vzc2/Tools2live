@@ -54,6 +54,6 @@ Method: cumulative rent = sum over entered years of starting monthly rent x 12, 
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc709l(){var rent=num('ra709Rent'),esc=num('ra709Esc')/100,yrs=Math.max(Math.round(num('ra709Years')),0),up=num('ra709Upfront'),area=num('ra709Area');var cum=0;for(var y=0;y<yrs;y++){cum+=rent*12*Math.pow(1+esc,y);}var fin=yrs?rent*Math.pow(1+esc,yrs-1):rent;$('ra709Year1').textContent=fmtN(rent*12,0);$('ra709Cum').textContent=fmtN(cum,0);$('ra709Total').textContent=fmtN(cum+up,0);$('ra709Avg').textContent=yrs?fmtN(cum/(yrs*12),2):'—';$('ra709Final').textContent=fmtN(fin,2);$('ra709PerSf').textContent=area?fmtN(rent*12/area,2):'—';}onInput(calc709l);</script>
+<script>function calc709l(){var rent=num('ra709Rent'),esc=num('ra709Esc')/100,yrs=Math.max(Math.round(num('ra709Years')),0),up=num('ra709Upfront'),area=num('ra709Area');var cum=yrs>0?(esc===0?rent*12*yrs:rent*12*(Math.pow(1+esc,yrs)-1)/esc):0;var fin=yrs?rent*Math.pow(1+esc,yrs-1):rent;$('ra709Year1').textContent=fmtN(rent*12,0);$('ra709Cum').textContent=fmtN(cum,0);$('ra709Total').textContent=fmtN(cum+up,0);$('ra709Avg').textContent=yrs?fmtN(cum/(yrs*12),2):'—';$('ra709Final').textContent=fmtN(fin,2);$('ra709PerSf').textContent=area?fmtN(rent*12/area,2):'—';}onInput(calc709l);</script>
 </body>
 </html>

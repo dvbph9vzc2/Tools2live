@@ -64,7 +64,7 @@
 <script src="/assets/app.js"></script>
 <script>function calc(){const cf=num('len')*num('wid')*num('depth')/12;
 $('yards').textContent=fmtN(cf/27,2);
-$('bags2').textContent=Math.ceil(cf/2);$('bags3').textContent=Math.ceil(cf/3);}
+$('bags2').textContent=fmtN(Math.ceil(cf/2));$('bags3').textContent=fmtN(Math.ceil(cf/3));}
 onInput(calc);</script>
 </body>
 </html>

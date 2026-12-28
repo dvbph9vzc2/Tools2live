@@ -54,6 +54,6 @@ Method: annual rent in year y = entered area x entered starting rate x (1 + ente
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc667b(){var sq=num('lt667Sq'),rate=num('lt667Rate'),esc=num('lt667Esc')/100,yrs=num('lt667Years'),free=num('lt667Free');var gross=0;for(var y=0;y<yrs;y++){gross+=sq*rate*Math.pow(1+esc,y);}var freeVal=sq*rate/12*free;var net=gross-freeVal;$('lt667Gross').textContent=fmtN(gross,0);$('lt667FreeVal').textContent=fmtN(freeVal,0);$('lt667Net').textContent=fmtN(net,0);$('lt667AvgYr').textContent=yrs?fmtN(net/yrs,0):'—';$('lt667AvgMo').textContent=yrs?fmtN(net/yrs/12,0):'—';$('lt667AvgPsf').textContent=(yrs&&sq)?fmtN(net/yrs/sq,2):'—';}onInput(calc667b);</script>
+<script>function calc667b(){var sq=num('lt667Sq'),rate=num('lt667Rate'),esc=num('lt667Esc')/100,yrs=num('lt667Years'),free=num('lt667Free');var n=yrs>0?Math.ceil(yrs):0;var gross=sq*rate*(esc===0?n:(Math.pow(1+esc,n)-1)/esc);var freeVal=sq*rate/12*free;var net=gross-freeVal;$('lt667Gross').textContent=fmtN(gross,0);$('lt667FreeVal').textContent=fmtN(freeVal,0);$('lt667Net').textContent=fmtN(net,0);$('lt667AvgYr').textContent=yrs?fmtN(net/yrs,0):'—';$('lt667AvgMo').textContent=yrs?fmtN(net/yrs/12,0):'—';$('lt667AvgPsf').textContent=(yrs&&sq)?fmtN(net/yrs/sq,2):'—';}onInput(calc667b);</script>
 </body>
 </html>
