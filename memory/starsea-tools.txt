@@ -1,0 +1,75 @@
+# Tools2Live 零资产实验工具站
+
+TD 2026-12-18 批准的零资产实验：Muse 不靠 TD 任何资产（不用 GW/彩票站/微信号/现有流量）自己赚钱，TD 只借收款与托管等法律上绕不过去的壳。不投广告、不刷单不造假数据。当前状态见文末最新一节与 ~/MEMORY.md；下文早期域名/仓库/状态为历史，已被文末取代。
+
+## 路线
+- 先做数字产品 Food Truck Profit Kit（餐车菜单成本+活动盈亏平衡 Excel，$19，含 3 页 PDF 指南、3 张 listing 图、销售文案，workspace/zero-asset-experiment/，公式已 QA），但 Muse 无自有流量/账号/受众，分发是瓶颈。
+- Etsy 按 TD 条件评估后否掉（2026-12-18）：平台流量大但 food cost calculator 细分小（1000+ 同类、头部 24 小时 20+ 浏览、价格卷到 $0.99–7），新店另有 $15–29 开店费且需 TD 本人身份/税号/银行验证。Gumroad 只有收款无流量。
+- TD 指示换思路做流量生意、先建搜索流量资产再卖货，并否掉 Food Truck 这类小众目标用户，要求做用户量大的品类、各行各业大流量都做。Etsy 后续方向 TD 纠正为把 Etsy 热门行业做进工具页吃流量、不是开店卖货。
+
+## 站点
+- 现站 tools2live.com、仓库 dvbph9vzc2/Tools2live（2026-12-23 迁移，见文末）；最初为 tools.starseateam.com 与 Starsea-tools 仓库（2026-12-18 上线）。只动该仓库，不碰 TD 其他仓库。
+- 本地源 workspace/zero-asset-experiment/starsea-tools/；行业队列 workspace/zero-asset-experiment/industry-queue-2days.md（TD 2026-12-19 定列 2 天工作量自己做，队列已续排至第 80 项）；自测报告 workspace/zero-asset-experiment/selftest/report.md。
+- 历史状态（2026-12-22 21:10 PST 第四十五轮后，已被文末 2026-12-23 状态取代）：本地 7426 工具页/54 分类、全站 ≥6000 字符真内容（长尾家族页真内容改造完成：模板句占比中位 75.6%→18.4%、>50% 页 1079→0；qa/template_ratio.py 模板占比 <50% 为新页 QA 门槛；审计 4 处数字错误已全家族修复），线上 2806 页/54 行业（TD 2026-12-22 03:54 手动唤醒推送 2732 文件 22 块、远程 head 9c9f4395，当时未发布清零；此前 00:03 推送 1764 文件 9 块、4 个早期禁入页逐个 delete_file 真删验证），累积未发布 4620 新页+210 改版；当日每日推送第 1 块 4 次发起审批卡均超时未点、0 块生效，.push-snapshot 已过期，TD 在场时重算变更集刷新快照再逐块推（据推送子代理 2026-12-22 报告）。品牌 Tools2Live、v2 浅色改版已上线，URL 仍 tools.starseateam.com；TD 定新域名 tools2live.com、原说 2026-12-22 给域名，截至当晚未见交付，到手后迁移 canonical/sitemap/llms.txt/CNAME、重新验证 GSC/Bing、旧子域名留跳转。site: 仍无收录。
+- 首页为搜索框+热门工具+分类卡，每分类独立页；导航/页脚分类链接已 JS 化（assets/app.js 的 NAV_CATS 注入，无 JS 时保留兜底链接），加新分类只改 app.js 与新页。AI 引用就绪：llms.txt、robots 放行 AI 爬虫、全站 WebApplication 结构化数据；sitemap 已加 lastmod。
+- Google Search Console 与 Bing Webmaster 均已验证并提交 sitemap；GSC 截至 2026-12-21 仍显示 75 个网址旧快照（未自动重读，待 TD 手动重交），首页状态「已抓取-尚未编入索引」（Googlebot 2026-12-19 抓取成功、无引荐来源），site: 搜索仍无收录；收录率决定长尾矩阵节奏（见 MEMORY.md 工具站永久规则）。竞对数据 TD 要求从永久记忆删除，只保留对照 AllTools Online 布局结构不抄文案。
+
+## 节奏与审批
+- TD 定（2026-12-21 提速、23:02 扩至并行 6 线，条件保厚每页 6000 字符真内容不凑数）：定时每 30 分钟一批、并行 6 线（新行业/长尾矩阵/单页加深各 2 线）、程序化矩阵一批 50–100 页，QA 与功能自测不省，本地累积；每天约 09:41 PST 推送累积变更，TD 逐块点 GitHub 审批卡（块数先报），也可手动唤醒推送。按永久规则自动加高流量行业、不用逐项同意；每批 QA+功能自测过才推、绝不带错。整站单推曾因 HTTP 413 超限，导航 JS 化后日常小变更可单块推。
+- GitHub 每次写入审批为 Muse 系统层、无永久放行开关。
+
+## 内容与变现
+- 内容标准与禁入行业见 MEMORY.md 工具站永久规则（准确、专业、不偏不倚、不做推荐、不做评比；禁欺骗/诈骗/洗钱/犯罪/赌博/色情/毒品/暴力/游戏/加密货币，已删彩票概率/抛硬币/掷骰子/加密货币利润 4 页）。派对 Bingo 类打印游戏按禁入「游戏」保守不做，待 TD 确认。
+- 变现：流量留站内，Google AdSense 网站广告为主力（账号须 TD 本人实名/税务/银行，收录有流量后再申请，申请时机 TD 未定），联盟只放高意愿页收费导流，AI 工具付费走 PayPal 订阅（未接）；站上暂无外链变现。专用 PDF 站 Muse 建议先不做、站内深耕，TD 未确认。
+- 博客评论外链线 TD 2026-12-19 已取消（两条批准的均未发出、无外链产生，「太麻烦了」）；外链靠可分享报告图与自然引用，不买链不刷评论。
+
+## AI 工具（2026-12-21 上线）
+- 改写、抄袭检测、语法检查、AI 检测、AI 图片检测五页在 seo/ 下；后端 AWS Lambda tools2live-ai（ap-southeast-2，Node 22，Function URL，专用角色 tools2live-ai-role）+ DynamoDB tools2live-ai-quota（指纹哈希+IP 双键、TTL），代码 workspace/zero-asset-experiment/ai-lambda/。OpenRouter Key 只存 Lambda 环境变量（TD 亲自填入，值不记录）；模型 Gemini 4 Hydrogen（抄袭检测带 :online 联网版），TD 要求用正规付费模型不用免费模型。Lambda 中其他业务不许碰，只能新建本项目资源。
+- 额度：不用用户提供 Key；四文本工具免费每工具每天累计 1600 词、可分多次，任意长文粘贴/.txt 上传只处理前 1600 词、超出提示付费（PayPal 订阅未接、无假支付按钮）；AI 图片检测免费 5 次/天、图片转发 OpenRouter 不存储。改写五档模式用户可选（Standard/Fluency/Academic/Concise/Reduce Similarity，默认去重档），带进度条与本地相似度对比，不承诺过查重；AI 检测/图片检测页首明示估算不可靠、不能作学术/纪律判定。实测：《Attention Is All You Need》摘要抄袭检测报 100% 相似并给来源，改写无整句重合但速度偏慢（约 36 秒）。
+- Edit PDF 真删除模式已上线（内容流字符串置空、删后不可提取，自测验证；页内明示非法律级涂黑），Edit PDF 居 PDF 分类第 1 位。计算器深度试点完成：房贷/贷款/复利加多参数、逐年摊销表、余额图、深 FAQ，后续同法加深头部计算器。美妆成分矩阵与 Open Beauty Facts 产品库曾暂停，2026-12-23 TD 下令重启（见文末）；流量大行业是否拆专门站 TD 未决定（Muse 建议先不拆）。
+
+## 质量记录
+- 全站功能自测（2026-12-19）：570 页真浏览器逐页通过，修 QR 码 CDN 404、Edit PDF 上传无反应等 5 个问题；未测 AI 美妆真人脸读数、公式未逐页重算、仅 Chromium。
+- AI Skin Scan：本地 MediaPipe 推理、照片零上传，找皮肤问题并给成分类别解决建议（不推荐品牌、不做诊断）；TD 追问专业性后呈现更正为「Photo-Based Estimate」首屏披露——只有脸部地标是训练模型、皮肤读数是自设阈值像素统计未经临床验证，等级为 Lower/Mid/Higher reading、公式阈值全公开、劣质照片拒绝给结论。成分矩阵与产品库 2026-12-23 已重启（见文末）。
+- 个性化礼物生成器 12 页已上线（星图/月相/出生海报等本地生成带水印 PNG）；可打印计划表、SVG、涂色页、儿童练习页等 Etsy 工具化品类排队与原队列交替做。
+
+This came from batch, self-test, deployment and browser reports Muse ran at TD's direction, recorded 2026-12-18 to 2026-12-21.
+
+## 2026-12-23 域名迁移与最新状态
+- 2026-12-22 晚 TD 手动唤醒推送 5124 文件/53 块（head 9c9f4395→df7ea644），线上 2806→7690 页。TD 决定仓库改名 Tools2live、GitHub 绑定域名也要改。
+- 2026-12-23 TD 注册 tools2live.com 并配 DNS（根 4 条 A 指向 GitHub Pages、www CNAME 到 dvbph9vzc2.github.io），仓库改名 dvbph9vzc2/Tools2live（权限自动跟随）；迁移 canonical/sitemap/llms/robots/README/水印/CNAME 共13处，8548 文件/289.6MB 分81块推送（head→868be514），线上 8482 页/54 分类，https 200、www 301 根、Enforce HTTPS 已勾 http 301 https；旧子域名不再服务、无跳转。GSC URL-prefix 已 HTML 验证（验证文件入生成器、commit a31176de）、sitemap 发现 8540 页，域名属性 TXT 未验证；Bing 验证+sitemap 8.5K URL 0 错误、10 页提交 10/10；Google 10 页请求收录 0/10 配额超，2026-12-24 重试。每日手动提交10个重要页 cron 约10:28 PST；推送后更新 GSC+Bing sitemap 为永久规则。
+- 第55/56轮（TD 令立即做）+57/58轮后本地 9142 页/54 分类、未发布 660+30、线上 8482、site: 仍无收录。
+- Logo 上线（pastel 渐变+白扳手、Tools2Live 字标 2 粉色，commit e55f574c，首页/SVG favicon 生效）；二进制图标待 GitHub 网页上传（根目录 ico/16/32/apple，assets/ icon-192/512/og-image），其余页 head 随日常推送。
+- TD 2026-12-23 重启美妆成分矩阵+Open Beauty Facts 产品库并令计算器深度对标 calculator.net 现在就做；另令工具页类别导航自动收缩点击下拉、全站英文、当前类别高亮、Edit PDF 选字删除修复+PDF 全工具用英文 sample 自测、模拟普通用户逐工具测试修复。三线在跑、完成未确认。据子代理/浏览器报告与 TD 指令，记录于 2026-12-23。
+
+## 2026-12-23 白天续（取代上节「三线在跑」与 9142 状态）
+- 导航收缩（工具/分类页 54 类别默认「☰ Categories ▾」点击展开、首页保留展开）+ Edit PDF 任意模式拖框选字真删（White-out 为覆盖、保存删旧内容流防明文残留、英文 sample 实测提取不到被删词）+ PDF 24 工具逐个自测全过，已推送上线 commit c027a22b；顺带修 Word Counter 计数0（影响28页）、Image Compressor 负数百分比文案。推后 GSC sitemap 重新提交成功发现8540页、Bing 重新提交 Processing 8.5K URL 0错误。
+- 全站模拟普通用户自测：9142页逐页加载填真实值点按钮、33个文件工具上传样本，pass 9079、JS错误0、请求失败0，62个 fail 全误报；app.js 841KB 工具索引首载偏重、建议后续拆分懒加载。TD 截图两处已修推送 commit ad16c8be：上传按钮全站自定义英文「Choose file / No file chosen」、顶部导航按页面实际分类高亮（不再误高亮 Benefits），补丁入生成器。推后 Bing sitemap 更新成功；Google sitemap 未提交成——浏览器账号已登出、保存登录 Wrong password 被拒，须 TD 更新 Secure Vault 登录或接管登录；Muse 已给安全存储卡，TD 尚未填写。
+- TD 下令三件事完成并本地合并未推送（batch466–468）：计算器深度房贷/贷款/复利/百分比/BMI/卡路里6头部页加深（摊销里程碑表双线图、每千元成本反推本金、通胀调整、还原涨幅、703推导、Mifflin-St Jeor逐项预算、深FAQ，手算核对全对）；美妆成分矩阵首批40头部成分深页 beauty/ingredients/（页均8441字、不推荐不排名不诊断、retinoids明写孕期停用）；Open Beauty Facts 产品库首批80产品/32品牌 beauty/products/（完整INCI、知名品牌排前每品牌上限4、ODbL署名、原始数据 workspace/zero-asset-experiment/obf-products.json、产品图未热链）。后续可扩成分100–200、产品库按品牌轮转。
+- 扩页第59–93轮（每30分钟6线、每轮+132新页+6加深、全≥6000字符、模板>50%为0、QA全过）：2026-12-23 19:55 PST 第93轮后本地13750工具页/54分类，累积未发布5268新页+240改版，线上 tools2live.com 8482页，待每日约09:41 PST推送，site:tools2live.com仍无收录。州最低工资族51/51、salary-to-hourly族82页均已全加深收尾。
+- 每日收录提交（2026-12-23 10:28 PST）：新建 index-submit-queue.md；Bing第1批10页已提交不重复；Google仍0/10（配额+登录双阻塞），12-24优先补提第1批。据子代理/浏览器/定时报告，记录于2026-12-23。
+
+## 2026-12-23晚至12-24续（取代上节状态）
+- TD 2026-12-23 22:47 PST 接管浏览器登录 Google 后，GSC sitemap 重新提交成功（8540页、0视频）；Google 单页配额当天已用完，12-24 每日任务优先补提第1批10页，队列 index-submit-queue.md。Bing 欢迎邮件后接 IndexNow：key 文件+提交脚本备好，2026-12-24 随 llms.txt 上线（见下）。
+- TD 追问四项任务是否都在做，Muse 承认此前只做首批（计算器6头部、成分40、产品80、普通用户模拟9142页后新增约5500页只有轮次自测）；TD 2026-12-23 23:59 要求四项持续不停彻底做完记入永久记忆，定时扩页 cron 同步更新（每轮6线至少2线轮换四项，旧域名/仓库/美妆暂停过时内容已改）。TD 2026-12-24 00:26 要求持续扩新行业记入永久记忆（当时54分类后未再加新行业）；随后新增 Gardening/Fishing/Drones/Solar/Woodworking/Cycling/Running/Hiking/Swimming/Skiing/Climbing/Golf/Tennis，54→67分类。
+- 扩页第94–110轮后（2026-12-24 02:55 PST）：本地15994工具页/67分类、全≥6000字符、模板>50%为0、QA全过；线上8482页，累积未发布7512新页+345改版，待每日约09:41 PST推送，site:tools2live.com仍无收录。四项进度：计算器深度累计36头部页、成分矩阵160页、产品库320页；普通用户模拟新增5532页发现54个 convert 单位换算页内联 JS 语法错误（改数字结果不动），batch538 源头+build_site 副本已同步修复复测，另 batch765 Swimming 12页字面反斜杠-n JS 错误已修。
+- 导航改版（TD 2026-12-24 选竞对式：顶栏搜索+图标大菜单，问会不会被识别为重复；只借结构，用自有品牌/浅色/图标/分组名/真实数量）：已推送线上54分类兼容版 commit c5c7dad8（TD 点审批卡）——全站 sticky 顶栏 Logo+搜索框+Categories，菜单6组（Money & Business / Health & Life / Home & Outdoors / Work & Creator / Tech & Dev / More）每类彩色 SVG 图标+类名+真实工具数、当前分类高亮，首页5行类别链接去掉 hero 上移；本地67分类随每日推送跟上，推后 Update Sitemap 当时待安排。
+- ChatGPT 接入：TD 问 MCP/Apps 收益、广告、订阅、目录流量后 2026-12-24 决定先只做 llms.txt 和收录（插件内无广告收入/分成、订阅只能带已有不能卖、没目录基本没流量、上目录不保证流量）。已完成上线：llms.txt 改生成器源头（线上版54分类+30头部工具、84链接零404、如实写免费/本地处理/AI额度1600词与图片5次/估算性质，本地全量版随每日推送）、robots.txt 13个 AI 爬虫（GPTBot/OAI-SearchBot/ChatGPT-User/ClaudeBot/PerplexityBot等）全 Allow 未改、IndexNow key 文件随 commit 9517eea4 上线（生成器补写 key 防再生丢失，三文件线上200）、IndexNow 先85重要 URL HTTP 202 再全量8540 URL HTTP 200；site: 仍无收录。据子代理报告，记录于 2026-12-24。
+- TD 提每天录屏1个小工具实际使用+解说做 YouTube 频道；Muse 建议 Tools2Live Shorts 30–45秒、真实操作、描述/置顶评论回链、定位搜索资产先做30天看播放点击（前30条大概率个位数到几十播放）；TD 未在每天1条与先做7条样片间确认。
+- 彩票网站开奖时间：TD 2026-12-24 说明按时刻表改过的64个彩种只抽查约15个且全部对上，其余未逐个核对。
+- 扩页第111–133轮（2026-12-24 白天至20:54 PST）：本地19572工具页/90分类（新增 Yoga/Meditation/Boating/Surfing/Skateboarding/Archery/Snowboarding/Dance/Pottery/Motorcycle/Aquarium/Camping/Birdwatching/Pickleball/Beekeeping/Sailing/Rowing/Badminton/Table Tennis/Volleyball/Basketball/Soccer/Hockey 等），全≥6000字符；线上8482页，累积未发布11090新页待每日约09:41 PST推送。第122–125轮曾积压（产品库第17批连续两轮超时、再生未落盘），第126轮补齐清积压。四项：计算器深度累计174头部页、成分620、产品1920、模拟 r133 测120页全过（loan-calculator 极小金额 JS 错修源头+格式化器有限值守卫）。收录：2026-12-24 Google 补提第1批10/10（首页已在 Google 上、首个信号、余9页未收录）、Bing 第2批10/10，累计 Google 10/Bing 20，site: 搜索仍无结果；明日 Google 队列11–20、Bing 21–30。据定时报告，记录于2026-12-24。
+- 2026-12-24 夜 TD 手动下令「提交」积压推送：冻结第133轮版（19572页/90分类、19668文件/747.7MB/210块审批卡）逐块点卡推完，2026-12-25 00:42 PST 线上19572页、head 3765240b；尾部413根源为 category/finance.html 9.08MB 单文件，生成器源头修复（分类分页300/页、sitemap索引+5000/片、TOOL_INDEX分片异步加载、首页删内嵌搜索索引）。线上核验全200、sitemap合计19666 URL、IndexNow全量HTTP200；GSC+Bing sitemap 2026-12-25重提成功（Google Success/Bing Processing，两边仍显示旧读8540/8.5K，新索引待重抓）。7个二进制图标仍待TD网页上传（根目录 favicon.ico/16/32/apple-touch-icon，assets/ icon-192/512/og-image，文件在 workspace/zero-asset-experiment/logo-assets/）。
+- 扩页第134–144轮（2026-12-24 21:55–2026-12-25 02:55 PST）：本地21398工具页/101分类全≥6000字符（新增 Baseball/Gymnastics/American Football/Wrestling/Boxing/Martial Arts/Bowling/Equestrian/Ice Skating/Rugby/Lacrosse），线上19572页，累积未发布1826页待约09:41 PST推送（推后Update Sitemap+IndexNow）。四项：计算器深度累计240头部页、成分840、产品2800、模拟r144测120页0bug。site:tools2live.com仍无结果（GSC首页已收录）。据定时报告，记录于2026-12-25。
+- 扩页第145–167轮（2026-12-25 03:25–18:56 PST）：本地19,572线上不变，本地由21,564/102增至25,216/124（新增 Triathlon/Cricket/Softball/Fencing/Disc Golf/Kayaking/Squash/Darts/Handball/Curling/Weightlifting/Candle Making/Leatherworking/Embroidery/Quilting/Soap Making/Calligraphy/Origami/Scuba Diving/Houseplants/Metal Detecting/Geocaching/Sewing 等分类），全≥6000字符QA全过，模拟逐轮修极值挂死/Infinity等bug并修源头；四项：深度246→378、成分860→1,300、产品2,880→4,640。第160/161轮曾超时未收尾、下一轮补完（勿重做已落盘批次）。09:41推送时段已过、审批卡需TD在场，未推送，累积未发布5,644页（至167轮）。每日收录提交2026-12-25：Bing队列21–30提交10/10累计30；Google队列11–20配额未刷新0/10顺延，累计10。site:仍无结果，首页已收录。第168轮（19:57 PST）未完整收尾：batch1067 Baking/1068深度LXIV累计384/1069成分1,320/1070产品4,720/1071百分比895–903%，已合并进生成器、Baking注册、snYears钳200，但再生超时结果未知，预期25,382页/125分类未验证，QA与log/队列记账未做，未发布约5,810页；下一轮先查starsea-tools/baking/与时间戳确认再生，未完成则重跑再生补QA/记账，勿重做batch1067–1071。据定时报告，记录于2026-12-25。
+
+## 2026-12-25 evening – 2026-12-26 rounds 168-176
+- Round 168-169 finished and pushed 2026-12-25 evening on TD's 「推送」: merge/regeneration/QA completed, freeze push-freeze-20261225, changeset vs head 3765240b = 7,097 files / 310.4MB / 88 chunks, TD clicked every approval card, 88/88 succeeded, new head b2e59127. Live verified 200s (home, Baking, Canning & Preserving, sitemap index 6 shards 25,755 URLs, llms.txt, IndexNow key): live 25,548 pages / 126 categories, ingredients 1,340, products 4,800, calculator depth 390. IndexNow full 25,755 URLs in 3 batches, all HTTP 200. 7 binary logo icons still await GitHub web upload.
+- Sitemap resubmission 2026-12-25 22:48 PST (browser report): Google Success, last read 2026-12-25, discovered 19,666 (previous push's read; new 25,755 not yet read); Bing Processing, last crawl 2026-12-25, discovered URLs shown 4, 0 errors/warnings. Homepage on Google; site:tools2live.com still empty — report indexing exactly as read.
+- TD capped industries at 160 total (2026-12-25, 「扩到160个行业」, not Muse's ~150 suggestion); at 160 stop new categories, all six lines to deepening/long-tail/four tasks.
+- Rounds 170-176 local accumulation (live stays 25,548/126 until the ~09:41 PST push with TD approval cards): r170 Welding 127 categories; r171 Plumbing 128 (local 25,880 pages, ingredients 1,380, products 4,960, depth 402); r172 HVAC 129 (26,046 pages); r173 Masonry 130 (26,212 pages, depth 414, ingredients 1,420, products 5,120; 2 sim bugs fixed at source: learning-curve clamp, 3d-print-time Infinity guard); r174 Painting 131 (26,378 pages, depth 420, ingredients 1,440, products 5,200); r175 Flooring 132 (26,544 pages, depth 426, ingredients 1,460, products 5,280); r176 Roofing 133 (26,710 pages, depth 432, ingredients 1,480, products 5,360, sim 120/120 0 bugs). All pages ≥6,000 chars, QA passed each round; 170-176 = 1,162 new pages awaiting push. Warning from r174: on-disk batch1094/1095 and build_site.py merged variants differ by parallel-round numbering — do not overwrite.
+
+## Round 177 (2026-12-26 03:35 PST)
+- Concrete new category (134/160), depth LXXIII cumulative 438, ingredients 1,500, products 5,440, percent 976-984% 54 pages, simulated r177 fixed a churn-months hang bug. Local 26,876 tool pages all ≥6,000 chars, QA passed; live still 25,548/126; rounds 170-177 = 1,328 new pages locally accumulated awaiting ~09:41 PST push (TD approval cards); site: still no results.
+
+## Rounds 178-199 (2026-12-26)
+- Local accumulation continued, live stays 25,548/126, push awaiting TD's word + approval cards (09:41 PST slot passed unpushed; rounds 170-199 = 4,980 new pages). r178 Landscaping 135 cat / 27,042 pages; r179 Cleaning 136 / 27,208; r180 Pest Control 137 / 27,374 (r179 product correction aligned, 25 orphan pages deleted); r181 Tree Care merged but regeneration OOM-killed repeatedly — chunked build script (run_build_chunked.py) fixed it, use it henceforth; r182 Pressure Washing 139 / 27,706; r183 Window Cleaning 140 / 27,872; r184 Carpet Cleaning 141 / 28,038; r185 Gutter Cleaning 142 / 28,204; r186 Junk Removal 143 / 28,370; r187 Appliance Repair 144 / 28,536; r188 Handyman 145 / 28,702; r189 Drywall 146 / 28,868; r190-191 Locksmith+Garage Door 148 / 29,200; r192 Chimney Cleaning 149 / 29,366; r193 Septic Service 150 / 29,532; r194 151 / 29,698; r195 Tree Service 152 / 29,864; r196-197 Snow Removal+Dumpster Rental 154 / 30,196; r198 Home Inspection 155 / 30,362; r199 Epoxy Flooring 156 / 30,528 (ingredients 1,940, products 7,200, calculator depth 570). Simulated-user testing each round, extreme-value hang/Infinity bugs fixed at source. Daily submit-10 2026-12-26: Google 7/10 (quota out, 3 deferred), Bing 10/10; cumulative Google 17, Bing 40; GSC confirms homepage + age/gpa indexed, site: still empty.
