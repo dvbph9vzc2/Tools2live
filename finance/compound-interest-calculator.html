@@ -67,6 +67,111 @@
 <ul><li><a href="/finance/401k-calculator.html">401(k) calculator</a> — contributions, employer match as entered, and growth to a chosen retirement age</li><li><a href="/finance/savings-goal-calculator.html">Savings goal calculator</a> — monthly amount needed for a target sum, with and without interest</li></ul>
 </section>
 
+<section>
+<h2>Embed this calculator</h2>
+<p>Running a blog, a class page or a resource list? You can place this compound interest calculator on your own page with the snippet below. The embedded version shows the working calculator only, with a small Tools2Live attribution link under it; it runs entirely in the visitor's browser, collects no data, and needs no account or API key. Adjust the height value if your layout needs more or less room.</p>
+<textarea id="t2l-embed-code" readonly rows="3" style="width:100%;font-family:monospace;font-size:13px;padding:10px;border:1px solid #d8daf2;border-radius:8px;box-sizing:border-box"><iframe src="https://tools2live.com/finance/compound-interest-calculator.html?embed=1" width="100%" height="800" style="border:1px solid #e2e4f5;border-radius:12px" loading="lazy" title="Compound Interest Calculator by Tools2Live"></iframe></textarea>
+<p><button type="button" id="t2l-copy-embed" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px">Copy embed code</button> <button type="button" id="t2l-copy-share" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#fff;color:#3730a3;cursor:pointer;font-size:14px">Copy link to this result</button></p>
+<p>The result link carries the values currently entered above as URL parameters, so whoever opens it sees the same inputs and the same result. The values exist only inside that link; nothing is uploaded or stored.</p>
+</section>
+
+<script>
+(function(){
+  var PAGE = "finance/compound-interest-calculator.html";
+  var NAME = "Compound Interest Calculator";
+  function toolCard(){ return document.querySelector("main section.card"); }
+  function fields(card){
+    if(!card) return [];
+    var els = card.querySelectorAll("input[id],select[id],textarea[id]"), out = [];
+    for(var i=0;i<els.length;i++){
+      var t = (els[i].getAttribute("type")||"").toLowerCase();
+      if(t==="file"||t==="password"||t==="submit"||t==="button") continue;
+      out.push(els[i]);
+    }
+    return out;
+  }
+  function restore(card){
+    var q = new URLSearchParams(location.search), changed = false;
+    fields(card).forEach(function(el){
+      if(q.has(el.id)){
+        if(el.type==="checkbox"||el.type==="radio"){ el.checked = q.get(el.id)==="1"; }
+        else { el.value = q.get(el.id); }
+        changed = true;
+      }
+    });
+    if(changed){
+      fields(card).forEach(function(el){
+        el.dispatchEvent(new Event("input",{bubbles:true}));
+        el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+    }
+  }
+  function shareURL(card){
+    var q = new URLSearchParams();
+    fields(card).forEach(function(el){
+      var v = (el.type==="checkbox"||el.type==="radio") ? (el.checked?"1":"0") : el.value;
+      if(v!=="" && v!=null) q.set(el.id, v);
+    });
+    var s = q.toString();
+    return "https://tools2live.com/" + PAGE + (s ? "?" + s : "");
+  }
+  function copyText(text, btn){
+    function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1800); } }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function init(){
+    var card = toolCard(); if(!card) return;
+    card.classList.add("t2l-toolcard");
+    restore(card);
+    var q = new URLSearchParams(location.search);
+    if(q.get("embed")==="1"){
+      document.body.classList.add("t2l-embed");
+      var st=document.createElement("style");
+      st.textContent =
+        "body.t2l-embed header.top,body.t2l-embed footer{display:none!important}" +
+        "body.t2l-embed main>*:not(.toolhead):not(.t2l-toolcard):not(.t2l-attr){display:none!important}" +
+        "body.t2l-embed main{padding:8px}" +
+        "body.t2l-embed .t2l-sharebtn{display:none!important}" +
+        ".t2l-attr{font-size:13px;text-align:center;padding:8px 4px;color:#555}" +
+        ".t2l-attr a{color:#4f46e5}";
+      document.head.appendChild(st);
+      var attr=document.createElement("div");
+      attr.className="t2l-attr";
+      attr.innerHTML = 'Powered by <a href="https://tools2live.com/" target="_blank" rel="noopener">Tools2Live</a>' +
+        ' &middot; <a href="https://tools2live.com/' + PAGE + '" target="_blank" rel="noopener">Open the full ' + NAME + '</a>';
+      card.parentNode.insertBefore(attr, card.nextSibling);
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="t2l-sharebtn";
+    btn.textContent="Copy link to this result";
+    btn.style.cssText="margin-top:12px;padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px";
+    btn.addEventListener("click", function(){ copyText(shareURL(card), btn); });
+    card.appendChild(btn);
+    var codeBtn=document.getElementById("t2l-copy-embed");
+    if(codeBtn){
+      codeBtn.addEventListener("click", function(){
+        var ta=document.getElementById("t2l-embed-code");
+        copyText(ta.value, codeBtn);
+      });
+    }
+    var shareBtn=document.getElementById("t2l-copy-share");
+    if(shareBtn){
+      shareBtn.addEventListener("click", function(){ copyText(shareURL(card), shareBtn); });
+    }
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
 <div class="faq"><h2 class="sec">FAQ</h2><h3>What is compound interest?</h3><p class='body'>Interest calculated on the original amount plus all previously earned interest, so the base grows every period. On $10,000 at 7% compounded monthly for 20 years, compounding produces $40,387.39, while simple interest — 7% of the original $10,000 each year — produces $24,000. The $16,387.39 difference is interest earned on earlier interest.</p><h3>How much of the final balance is growth?</h3><p class='body'>The result table separates the two: final balance minus total contributed. With the defaults — $10,000 starting, $300 a month for 20 years at 7% — contributions are $82,000 and the final balance is $196,665.39, so $114,665.39, about 58.3% of the ending figure, is growth. Early in the plan contributions dominate; the growth share rises as the balance compounds.</p><h3>How often should interest compound?</h3><p class='body'>More frequent compounding at the same nominal rate ends slightly higher, and the page measures how slightly: the default plan finishes at $186,280.62 yearly, $194,678.36 quarterly, $196,665.39 monthly and $197,643.13 daily. The effective annual rate row — about 7.229% for monthly and 7.250% for daily at a 7% nominal rate — is the comparable figure across frequencies. Rate and horizon move the result far more than frequency does.</p><h3>What does the inflation adjustment show?</h3><p class='body'>The final balance divided by (1 + inflation) raised to the number of years: the purchasing power in today&#x27;s dollars if inflation stayed at the entered rate. The default $196,665.39 after 20 years is $108,888.86 in today&#x27;s dollars at 3% inflation. Both figures describe the same plan; the nominal figure is the account balance, the adjusted figure is what it would buy at today&#x27;s prices under that assumption.</p><h3>Is 7% a realistic return?</h3><p class='body'>It is an illustration input, not a forecast. Historical long-run averages differ by asset class and period, and any single path varies year by year around its average. The return sensitivity table shows the same plan at rates from three points below to four points above the one entered — $150,436.50 at 5% and $260,457.58 at 9% for the defaults — so the plan can be read across a range instead of anchored on one number.</p><h3>What happens if I start five years later?</h3><p class='body'>The horizon table includes that scenario with the same starting amount and monthly contribution given five fewer years. For the defaults, 15 years instead of 20 ends at $123,578.16 on $64,000 contributed, against $196,665.39 on $82,000 — a difference of $73,087.23, of which $18,000 is contributions never made and the rest is compounding that never happened. The two effects are separable in the contributed column.</p><h3>Does this include taxes or fees?</h3><p class='body'>No. Taxes on gains and account or fund fees reduce the balance in a real account, and neither is modeled. Lowering the return input by an estimate of their combined annual drag approximates the effect inside this model — for example, reading the plan at 6.5% instead of 7% — and the sensitivity table shows what each point of return is worth in dollars on your inputs.</p><h3>What is the Rule of 72?</h3><p class='body'>A mental-arithmetic approximation for doubling time: divide 72 by the annual return in percent. At 7% it gives about 10.3 years, against an exact figure of about 9.9 years compounded monthly. It applies to a lump sum with no contributions; with monthly contributions the balance reaches twice the contributed amount sooner, which the year-by-year table shows directly.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
