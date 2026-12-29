@@ -155,7 +155,7 @@ const NAV_META={"finance": ["Money", "Money", "#10b981", "#059669", "<circle cx=
 })();
 
 var TOOL_INDEX=[];
-(function(){var n=9,done=0;for(var i=1;i<=n;i++){var s=document.createElement('script');s.src='/assets/tool-index-'+i+'.js';s.async=false;s.onload=s.onerror=function(){if(++done>=n)document.dispatchEvent(new Event('toolindexready'));};document.head.appendChild(s);}})();
+(function(){var n=10,done=0;for(var i=1;i<=n;i++){var s=document.createElement('script');s.src='/assets/tool-index-'+i+'.js';s.async=false;s.onload=s.onerror=function(){if(++done>=n)document.dispatchEvent(new Event('toolindexready'));};document.head.appendChild(s);}})();
 
 function initRelatedTools(){
   var path=location.pathname.replace(/^\//,'');
