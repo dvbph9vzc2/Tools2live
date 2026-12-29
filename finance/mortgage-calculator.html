@@ -72,6 +72,111 @@
 <ul><li><a href="/home/flooring-calculator.html">Flooring calculator</a> — area, waste percentage and entered price per unit area to a material estimate</li></ul>
 </section>
 
+<section>
+<h2>Embed this calculator</h2>
+<p>Running a blog, a class page or a resource list? You can place this mortgage calculator on your own page with the snippet below. The embedded version shows the working calculator only, with a small Tools2Live attribution link under it; it runs entirely in the visitor's browser, collects no data, and needs no account or API key. Adjust the height value if your layout needs more or less room.</p>
+<textarea id="t2l-embed-code" readonly rows="3" style="width:100%;font-family:monospace;font-size:13px;padding:10px;border:1px solid #d8daf2;border-radius:8px;box-sizing:border-box"><iframe src="https://tools2live.com/finance/mortgage-calculator.html?embed=1" width="100%" height="940" style="border:1px solid #e2e4f5;border-radius:12px" loading="lazy" title="Mortgage Calculator by Tools2Live"></iframe></textarea>
+<p><button type="button" id="t2l-copy-embed" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px">Copy embed code</button> <button type="button" id="t2l-copy-share" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#fff;color:#3730a3;cursor:pointer;font-size:14px">Copy link to this result</button></p>
+<p>The result link carries the values currently entered above as URL parameters, so whoever opens it sees the same inputs and the same result. The values exist only inside that link; nothing is uploaded or stored.</p>
+</section>
+
+<script>
+(function(){
+  var PAGE = "finance/mortgage-calculator.html";
+  var NAME = "Mortgage Calculator";
+  function toolCard(){ return document.querySelector("main section.card"); }
+  function fields(card){
+    if(!card) return [];
+    var els = card.querySelectorAll("input[id],select[id],textarea[id]"), out = [];
+    for(var i=0;i<els.length;i++){
+      var t = (els[i].getAttribute("type")||"").toLowerCase();
+      if(t==="file"||t==="password"||t==="submit"||t==="button") continue;
+      out.push(els[i]);
+    }
+    return out;
+  }
+  function restore(card){
+    var q = new URLSearchParams(location.search), changed = false;
+    fields(card).forEach(function(el){
+      if(q.has(el.id)){
+        if(el.type==="checkbox"||el.type==="radio"){ el.checked = q.get(el.id)==="1"; }
+        else { el.value = q.get(el.id); }
+        changed = true;
+      }
+    });
+    if(changed){
+      fields(card).forEach(function(el){
+        el.dispatchEvent(new Event("input",{bubbles:true}));
+        el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+    }
+  }
+  function shareURL(card){
+    var q = new URLSearchParams();
+    fields(card).forEach(function(el){
+      var v = (el.type==="checkbox"||el.type==="radio") ? (el.checked?"1":"0") : el.value;
+      if(v!=="" && v!=null) q.set(el.id, v);
+    });
+    var s = q.toString();
+    return "https://tools2live.com/" + PAGE + (s ? "?" + s : "");
+  }
+  function copyText(text, btn){
+    function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1800); } }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function init(){
+    var card = toolCard(); if(!card) return;
+    card.classList.add("t2l-toolcard");
+    restore(card);
+    var q = new URLSearchParams(location.search);
+    if(q.get("embed")==="1"){
+      document.body.classList.add("t2l-embed");
+      var st=document.createElement("style");
+      st.textContent =
+        "body.t2l-embed header.top,body.t2l-embed footer{display:none!important}" +
+        "body.t2l-embed main>*:not(.toolhead):not(.t2l-toolcard):not(.t2l-attr){display:none!important}" +
+        "body.t2l-embed main{padding:8px}" +
+        "body.t2l-embed .t2l-sharebtn{display:none!important}" +
+        ".t2l-attr{font-size:13px;text-align:center;padding:8px 4px;color:#555}" +
+        ".t2l-attr a{color:#4f46e5}";
+      document.head.appendChild(st);
+      var attr=document.createElement("div");
+      attr.className="t2l-attr";
+      attr.innerHTML = 'Powered by <a href="https://tools2live.com/" target="_blank" rel="noopener">Tools2Live</a>' +
+        ' &middot; <a href="https://tools2live.com/' + PAGE + '" target="_blank" rel="noopener">Open the full ' + NAME + '</a>';
+      card.parentNode.insertBefore(attr, card.nextSibling);
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="t2l-sharebtn";
+    btn.textContent="Copy link to this result";
+    btn.style.cssText="margin-top:12px;padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px";
+    btn.addEventListener("click", function(){ copyText(shareURL(card), btn); });
+    card.appendChild(btn);
+    var codeBtn=document.getElementById("t2l-copy-embed");
+    if(codeBtn){
+      codeBtn.addEventListener("click", function(){
+        var ta=document.getElementById("t2l-embed-code");
+        copyText(ta.value, codeBtn);
+      });
+    }
+    var shareBtn=document.getElementById("t2l-copy-share");
+    if(shareBtn){
+      shareBtn.addEventListener("click", function(){ copyText(shareURL(card), shareBtn); });
+    }
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
 <div class="faq"><h2 class="sec">FAQ</h2><h3>How much house can I afford?</h3><p class='body'>A common guideline is keeping total housing costs under 28% of gross monthly income, and all debts under 36%. Lenders also weigh credit score, down payment and reserves. This page shows payment arithmetic only; it does not assess affordability for any specific buyer.</p><h3>What is PMI and when does it end?</h3><p class='body'>Private mortgage insurance is usually required when you put down less than 20%. It typically can be removed at 20% equity and must end at 22% equity on most loans. The PMI rate here is an editable input; actual rates depend on credit score and loan-to-value.</p><h3>15-year vs 30-year mortgage?</h3><p class='body'>At the same rate, a 15-year term has higher monthly payments and far less total interest; a 30-year term keeps payments lower. Switch the term above and compare the monthly payment and total interest figures directly.</p><h3>How much does extra principal save?</h3><p class='body'>It depends on rate, balance and timing: extra principal early in the term removes interest for every remaining month. Enter an amount above and read the interest-saved and payoff-date figures for your numbers.</p><h3>Are taxes and insurance part of the payment?</h3><p class='body'>Usually yes, through an escrow account: the lender collects one twelfth of the annual tax and insurance bills each month. Enter your local tax rate and insurance premium to include them.</p><h3>What is not included here?</h3><p class='body'>Closing costs, points, origination fees, escrow cushions, and future tax or insurance increases. A lender Loan Estimate itemizes those for a specific loan.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
