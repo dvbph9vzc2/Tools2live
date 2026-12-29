@@ -77,6 +77,111 @@
 <ul><li><a href="/health/blood-alcohol-calculator.html">Blood alcohol calculator</a> — Widmark-formula estimate with its assumptions and limits stated on the page</li></ul>
 </section>
 
+<section>
+<h2>Embed this calculator</h2>
+<p>Running a blog, a class page or a resource list? You can place this bmi calculator on your own page with the snippet below. The embedded version shows the working calculator only, with a small Tools2Live attribution link under it; it runs entirely in the visitor's browser, collects no data, and needs no account or API key. Adjust the height value if your layout needs more or less room.</p>
+<textarea id="t2l-embed-code" readonly rows="3" style="width:100%;font-family:monospace;font-size:13px;padding:10px;border:1px solid #d8daf2;border-radius:8px;box-sizing:border-box"><iframe src="https://tools2live.com/health/bmi-calculator.html?embed=1" width="100%" height="700" style="border:1px solid #e2e4f5;border-radius:12px" loading="lazy" title="BMI Calculator by Tools2Live"></iframe></textarea>
+<p><button type="button" id="t2l-copy-embed" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px">Copy embed code</button> <button type="button" id="t2l-copy-share" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#fff;color:#3730a3;cursor:pointer;font-size:14px">Copy link to this result</button></p>
+<p>The result link carries the values currently entered above as URL parameters, so whoever opens it sees the same inputs and the same result. The values exist only inside that link; nothing is uploaded or stored.</p>
+</section>
+
+<script>
+(function(){
+  var PAGE = "health/bmi-calculator.html";
+  var NAME = "BMI Calculator";
+  function toolCard(){ return document.querySelector("main section.card"); }
+  function fields(card){
+    if(!card) return [];
+    var els = card.querySelectorAll("input[id],select[id],textarea[id]"), out = [];
+    for(var i=0;i<els.length;i++){
+      var t = (els[i].getAttribute("type")||"").toLowerCase();
+      if(t==="file"||t==="password"||t==="submit"||t==="button") continue;
+      out.push(els[i]);
+    }
+    return out;
+  }
+  function restore(card){
+    var q = new URLSearchParams(location.search), changed = false;
+    fields(card).forEach(function(el){
+      if(q.has(el.id)){
+        if(el.type==="checkbox"||el.type==="radio"){ el.checked = q.get(el.id)==="1"; }
+        else { el.value = q.get(el.id); }
+        changed = true;
+      }
+    });
+    if(changed){
+      fields(card).forEach(function(el){
+        el.dispatchEvent(new Event("input",{bubbles:true}));
+        el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+    }
+  }
+  function shareURL(card){
+    var q = new URLSearchParams();
+    fields(card).forEach(function(el){
+      var v = (el.type==="checkbox"||el.type==="radio") ? (el.checked?"1":"0") : el.value;
+      if(v!=="" && v!=null) q.set(el.id, v);
+    });
+    var s = q.toString();
+    return "https://tools2live.com/" + PAGE + (s ? "?" + s : "");
+  }
+  function copyText(text, btn){
+    function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1800); } }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function init(){
+    var card = toolCard(); if(!card) return;
+    card.classList.add("t2l-toolcard");
+    restore(card);
+    var q = new URLSearchParams(location.search);
+    if(q.get("embed")==="1"){
+      document.body.classList.add("t2l-embed");
+      var st=document.createElement("style");
+      st.textContent =
+        "body.t2l-embed header.top,body.t2l-embed footer{display:none!important}" +
+        "body.t2l-embed main>*:not(.toolhead):not(.t2l-toolcard):not(.t2l-attr){display:none!important}" +
+        "body.t2l-embed main{padding:8px}" +
+        "body.t2l-embed .t2l-sharebtn{display:none!important}" +
+        ".t2l-attr{font-size:13px;text-align:center;padding:8px 4px;color:#555}" +
+        ".t2l-attr a{color:#4f46e5}";
+      document.head.appendChild(st);
+      var attr=document.createElement("div");
+      attr.className="t2l-attr";
+      attr.innerHTML = 'Powered by <a href="https://tools2live.com/" target="_blank" rel="noopener">Tools2Live</a>' +
+        ' &middot; <a href="https://tools2live.com/' + PAGE + '" target="_blank" rel="noopener">Open the full ' + NAME + '</a>';
+      card.parentNode.insertBefore(attr, card.nextSibling);
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="t2l-sharebtn";
+    btn.textContent="Copy link to this result";
+    btn.style.cssText="margin-top:12px;padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px";
+    btn.addEventListener("click", function(){ copyText(shareURL(card), btn); });
+    card.appendChild(btn);
+    var codeBtn=document.getElementById("t2l-copy-embed");
+    if(codeBtn){
+      codeBtn.addEventListener("click", function(){
+        var ta=document.getElementById("t2l-embed-code");
+        copyText(ta.value, codeBtn);
+      });
+    }
+    var shareBtn=document.getElementById("t2l-copy-share");
+    if(shareBtn){
+      shareBtn.addEventListener("click", function(){ copyText(shareURL(card), shareBtn); });
+    }
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
 <div class="faq"><h2 class="sec">FAQ</h2><h3>How is BMI calculated?</h3><p class='body'>BMI = weight in kilograms ÷ (height in meters)². US inputs are converted first with the exact definitions 1 lb = 0.45359237 kg and 1 in = 0.0254 m. The default 170 lb at 5&#x27;9&quot; is 77.11 kg ÷ 1.7526² = 25.10. The shortcut 703 × lb ÷ in² gives 25.102, understating by 0.0025 because 703 rounds the exact factor 703.0696.</p><h3>What BMI is 170 lb at 5&#x27;9&quot;?</h3><p class='body'>25.10 (25.104 unrounded), which falls in the 25.0–29.9 interval of the commonly published WHO adult band convention. The weight at the 25.0 edge for 5&#x27;9&quot; is 169.3 lb, and the 18.5 edge is 125.3 lb, so the 18.5–24.9 span at this height is 125.3–169.3 lb.</p><h3>Does BMI use age or sex?</h3><p class='body'>No. The formula contains only mass and height, so a 25-year-old and a 65-year-old of the same height and weight get the identical value, as do male and female inputs. Age and sex enter other formulas, such as the BMR equations on the Calorie Calculator page, but not this quotient. Published practice for children and teens uses age- and sex-specific percentiles instead of the adult band intervals.</p><h3>Why does the band sometimes disagree with the rounded BMI?</h3><p class='body'>Because classification uses the unrounded value. A BMI of 24.96 rounds to 25.0 at one decimal yet sits in the 18.5–24.9 interval; 25.04 also rounds to 25.0 and sits in 25.0–29.9. This page shows two decimals (25.10 at the default) so values near the 18.5, 25.0 and 30.0 edges can be read without that ambiguity.</p><h3>How much weight is one BMI point?</h3><p class='body'>It depends on height squared: weight per point = height² in metric terms. At 5&#x27;9&quot; one point is 6.77 lb (3.07 kg at 175.3 cm); at 5&#x27;0&quot; it is 5.12 lb; at 6&#x27;2&quot; it is 8.05 lb. So a 10 lb change moves BMI by 1.48 points at 5&#x27;9&quot; but only 1.28 points at 6&#x27;2&quot;.</p><h3>What is BMI Prime?</h3><p class='body'>BMI Prime is BMI ÷ 25, the ratio to the 25.0 band edge. A Prime of 1.000 is exactly BMI 25.0; the default 25.10 gives 1.004, and BMI 18.5 gives 0.740. It is a rescaling of the same number, shown side by side with BMI itself; neither form contains information the other lacks.</p><h3>What is the ponderal index, and how does it differ?</h3><p class='body'>The ponderal (Rohrer) index divides mass by height cubed, kg ÷ m³, instead of height squared. At the default it reads 77.11 ÷ 1.7526³ = 14.32, against BMI 25.10. The two indices rank people of different heights differently because of the different exponent; this page reports both arithmetically and draws no conclusion about which to use.</p><h3>How accurate is BMI as a measurement?</h3><p class='body'>The arithmetic is exact; the uncertainty is in the inputs. At 170 lb and 5&#x27;9&quot;, ±1 lb moves BMI by ±0.15 and ±0.5 in of height moves it by about ∓0.36, so ordinary measurement error can shift the second decimal and occasionally the first. What BMI represents beyond the ratio — it does not separate muscle from fat or show distribution — is a property of the definition, stated on the page rather than adjusted for.</p><h3>What weight range corresponds to BMI 18.5–24.9 at my height?</h3><p class='body'>Multiply your height in meters squared by 18.5 and by 25. At 5&#x27;9&quot; (1.7526 m) that is 56.8–76.8 kg, or 125.3–169.3 lb. At 175 cm it is 56.7–76.6 kg. The tables above list the edge weights for heights from 5&#x27;0&quot; to 6&#x27;2&quot; and 150–190 cm; the span is roughly 44 lb wide at 5&#x27;9&quot; and 19.9 kg wide at 175 cm.</p><h3>Is the band label a diagnosis?</h3><p class='body'>No. The intervals are the adult band convention published by the World Health Organization, reproduced as reference intervals, and the label only states which interval the unrounded quotient falls in. This page reports numbers only and makes no medical assessment or recommendation.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/health/running-pace-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Running Pace Calculator</b><p>Calculate running pace per mile/km, speed, and predicted finish times for 5K to marathon.</p><span class='open'>Open tool →</span></a><a class='tool' href='/health/pregnancy-due-date-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Pregnancy Due Date Calculator</b><p>Estimate your due date from last period or conception date, with current week and trimester.</p><span class='open'>Open tool →</span></a><a class='tool' href='/health/caffeine-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/><path d="M6.5 12h3l1.5-2.5 2 4 1.5-1.5h3"/></svg></span><span class='tag'>Health</span><br><b>Caffeine Calculator</b><p>Total your daily caffeine from coffee, tea and energy drinks, and when it clears your system.</p><span class='open'>Open tool →</span></a></div>

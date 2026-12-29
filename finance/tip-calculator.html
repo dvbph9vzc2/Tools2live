@@ -138,6 +138,111 @@
 <tr><td>Entered 18%</td><td>$101.48</td><td>$405.92</td><td>$1,217.76</td><td>$2,638.48</td><td>$5,276.96</td><td>$804.96</td></tr>
 <tr><td>Entered 20%</td><td>$103.20</td><td>$412.80</td><td>$1,238.40</td><td>$2,683.20</td><td>$5,366.40</td><td>$894.40</td></tr>
 </table><h2 class="sec">More questions about these entered figures</h2><h3>An entered tip of $18.00 at an entered 20% implies what bill?</h3><p class="body">Divide the entered tip by the entered percent as a decimal: 18 / 0.20 = $90.00, with an implied total of $108.00. The same entered $18.00 at an entered 15% would imply a bill of $120.00 instead.</p><h3>What bill and tip sit inside an entered total of $125.00 at an entered 25%?</h3><p class="body">The bill is 125 / 1.25 = $100.00 and the tip is $25.00. Checking forwards, 25.00% of $100.00 is $25.00, rebuilding the entered total exactly.</p><h3>How far apart are entered 17% and entered 21% on the default entered bill?</h3><p class="body">Four percentage points at $0.86 a point, so $3.44 apart in both tip and total: $14.62 against $18.06 of tip, totals $100.62 against $104.06.</p><h3>At the default entered settings, what does rounding the total up change?</h3><p class="body">Before rounding, the default entered figures give a tip of $17.20 on the pre-tax base and a total of $110.51 once the entered tax is added. Rounding that total up to $111.00 adds a drift of $0.49, which the page states under its results whenever the option is selected.</p><h3>Split five ways at an entered 18%, what does each share of a $96 entered bill look like?</h3><p class="body">The total is $113.28, so each of five entered people pays $22.66, made of $19.20 of bill part and $3.46 of tip part, exact to the cent at these entered figures.</p><h3>What does an entered 18% come to over 26 entered times on $86 (estimate)?</h3><p class="body">Each entered time carries $15.48 of tip inside a $101.48 total, so 26 entered times carry $402.48 of tip inside cumulative totals of $2,638.48 (estimate, entered count).</p><h3>Which entered percent, base or rounding rule does this page suggest?</h3><p class="body">None. Percents, tax rates, weights, grids and counts above are declared entered scenario inputs shown side by side with their differences; the page computes entered figures and neither recommends nor ranks any of them.</p><p class="body">Related pages: the <a href="/finance/tip-on-120-dollar-bill.html">Tip on a $120 Bill</a> and <a href="/finance/tip-on-150-dollar-bill.html">Tip on a $150 Bill</a> pages for fixed entered bills, the <a href="/finance/sales-tax-calculator.html">Sales Tax Calculator</a> for tax arithmetic on its own, and the <a href="/finance/percentage-calculator.html">Percentage Calculator</a> for other percent bases.</p>
+<section>
+<h2>Embed this calculator</h2>
+<p>Running a blog, a class page or a resource list? You can place this tip calculator on your own page with the snippet below. The embedded version shows the working calculator only, with a small Tools2Live attribution link under it; it runs entirely in the visitor's browser, collects no data, and needs no account or API key. Adjust the height value if your layout needs more or less room.</p>
+<textarea id="t2l-embed-code" readonly rows="3" style="width:100%;font-family:monospace;font-size:13px;padding:10px;border:1px solid #d8daf2;border-radius:8px;box-sizing:border-box"><iframe src="https://tools2live.com/finance/tip-calculator.html?embed=1" width="100%" height="600" style="border:1px solid #e2e4f5;border-radius:12px" loading="lazy" title="Tip Calculator by Tools2Live"></iframe></textarea>
+<p><button type="button" id="t2l-copy-embed" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px">Copy embed code</button> <button type="button" id="t2l-copy-share" style="padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#fff;color:#3730a3;cursor:pointer;font-size:14px">Copy link to this result</button></p>
+<p>The result link carries the values currently entered above as URL parameters, so whoever opens it sees the same inputs and the same result. The values exist only inside that link; nothing is uploaded or stored.</p>
+</section>
+
+<script>
+(function(){
+  var PAGE = "finance/tip-calculator.html";
+  var NAME = "Tip Calculator";
+  function toolCard(){ return document.querySelector("main section.card"); }
+  function fields(card){
+    if(!card) return [];
+    var els = card.querySelectorAll("input[id],select[id],textarea[id]"), out = [];
+    for(var i=0;i<els.length;i++){
+      var t = (els[i].getAttribute("type")||"").toLowerCase();
+      if(t==="file"||t==="password"||t==="submit"||t==="button") continue;
+      out.push(els[i]);
+    }
+    return out;
+  }
+  function restore(card){
+    var q = new URLSearchParams(location.search), changed = false;
+    fields(card).forEach(function(el){
+      if(q.has(el.id)){
+        if(el.type==="checkbox"||el.type==="radio"){ el.checked = q.get(el.id)==="1"; }
+        else { el.value = q.get(el.id); }
+        changed = true;
+      }
+    });
+    if(changed){
+      fields(card).forEach(function(el){
+        el.dispatchEvent(new Event("input",{bubbles:true}));
+        el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+    }
+  }
+  function shareURL(card){
+    var q = new URLSearchParams();
+    fields(card).forEach(function(el){
+      var v = (el.type==="checkbox"||el.type==="radio") ? (el.checked?"1":"0") : el.value;
+      if(v!=="" && v!=null) q.set(el.id, v);
+    });
+    var s = q.toString();
+    return "https://tools2live.com/" + PAGE + (s ? "?" + s : "");
+  }
+  function copyText(text, btn){
+    function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1800); } }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function init(){
+    var card = toolCard(); if(!card) return;
+    card.classList.add("t2l-toolcard");
+    restore(card);
+    var q = new URLSearchParams(location.search);
+    if(q.get("embed")==="1"){
+      document.body.classList.add("t2l-embed");
+      var st=document.createElement("style");
+      st.textContent =
+        "body.t2l-embed header.top,body.t2l-embed footer{display:none!important}" +
+        "body.t2l-embed main>*:not(.toolhead):not(.t2l-toolcard):not(.t2l-attr){display:none!important}" +
+        "body.t2l-embed main{padding:8px}" +
+        "body.t2l-embed .t2l-sharebtn{display:none!important}" +
+        ".t2l-attr{font-size:13px;text-align:center;padding:8px 4px;color:#555}" +
+        ".t2l-attr a{color:#4f46e5}";
+      document.head.appendChild(st);
+      var attr=document.createElement("div");
+      attr.className="t2l-attr";
+      attr.innerHTML = 'Powered by <a href="https://tools2live.com/" target="_blank" rel="noopener">Tools2Live</a>' +
+        ' &middot; <a href="https://tools2live.com/' + PAGE + '" target="_blank" rel="noopener">Open the full ' + NAME + '</a>';
+      card.parentNode.insertBefore(attr, card.nextSibling);
+    }
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="t2l-sharebtn";
+    btn.textContent="Copy link to this result";
+    btn.style.cssText="margin-top:12px;padding:8px 14px;border:1px solid #c7c9f5;border-radius:8px;background:#eef0ff;color:#3730a3;cursor:pointer;font-size:14px";
+    btn.addEventListener("click", function(){ copyText(shareURL(card), btn); });
+    card.appendChild(btn);
+    var codeBtn=document.getElementById("t2l-copy-embed");
+    if(codeBtn){
+      codeBtn.addEventListener("click", function(){
+        var ta=document.getElementById("t2l-embed-code");
+        copyText(ta.value, codeBtn);
+      });
+    }
+    var shareBtn=document.getElementById("t2l-copy-share");
+    if(shareBtn){
+      shareBtn.addEventListener("click", function(){ copyText(shareURL(card), shareBtn); });
+    }
+  }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
 <div class="faq"><h2 class="sec">FAQ</h2><h3>How is the tip amount calculated?</h3><p class='body'>Base amount × percent ÷ 100. At the defaults, $86.00 × 20% = $17.20. The base is the pre-tax or post-tax amount, whichever is selected above, and the side-by-side table shows both.</p><h3>What is the arithmetic difference between tipping on the pre-tax and post-tax amount?</h3><p class='body'>The percent of the tax. With $86.00 before tax and 8.5% tax ($7.31), 20% of the pre-tax amount is $17.20 and 20% of the $93.31 post-tax amount is $18.66 — a difference of $1.46, which is 20% of $7.31. Both totals are listed above; the choice between them is an input on this page.</p><h3>My bill already includes tax. What do I enter?</h3><p class='body'>Set the bill-type choice to after tax and enter the full amount. With a tax rate, the pre-tax amount is backed out by division: $93.31 at 8.5% gives $93.31 ÷ 1.085 = $86.00 before tax and $7.31 of tax. With the tax entered as a dollar amount, it is subtracted instead.</p><h3>How does the split handle cents that do not divide evenly?</h3><p class='body'>Each share is the total divided by the number of people, rounded to cents for display. $110.51 between 2 is exactly $55.255, shown as $55.26; two payments of $55.26 sum to $110.52, one cent over. The rounding options above instead round the total or each share up to a whole dollar and state the added amount.</p><h3>What does the rounding option change?</h3><p class='body'>It rounds the total, or each share, up to the next whole dollar and counts the difference in the tip figure, so the effective percent rises slightly and is stated under the results. At the defaults, rounding the $110.51 total up adds $0.49, making the tip $17.69, or 20.57% of the $86.00 pre-tax amount.</p><h3>Can I enter the tax as a dollar amount instead of a rate?</h3><p class='body'>Yes — switch the tax entry choice to a dollar amount and type the tax figure from the receipt. The pre-tax amount is then the bill itself (bill entered before tax) or the bill minus the tax amount (bill entered after tax), and every other figure follows the same formulas.</p></div>
 <h2 class="sec">Related tools</h2>
 <div class="tools"><a class='tool' href='/finance/salary-to-hourly-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Salary to Hourly Calculator</b><p>Convert a yearly salary to an hourly wage, monthly and biweekly pay. Free and instant.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/overtime-pay-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Overtime Pay Calculator</b><p>Calculate overtime pay at time-and-a-half or double time, plus your full weekly paycheck.</p><span class='open'>Open tool →</span></a><a class='tool' href='/finance/paycheck-calculator.html'><span class="cbadge" style="width:40px;height:40px;background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 3.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg></span><span class='tag'>Money</span><br><b>Paycheck Calculator</b><p>Estimate take-home pay from salary: federal income tax, Social Security, Medicare and optional state tax. 2025 figures.</p><span class='open'>Open tool →</span></a></div>
