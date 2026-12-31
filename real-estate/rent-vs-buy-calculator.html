@@ -84,7 +84,7 @@
 <div class="fine">Calculations and general information only — we do not recommend or rank products, services or actions. Estimates are not financial, tax, legal or medical advice.</div>
 </footer>
 <script src="/assets/app.js"></script>
-<script>function calc(){const years=num('years'),price=num('price');
+<script>function calc(){const years=Math.max(0,Math.min(100,num('years'))),price=num('price');
 const down=price*num('downpct')/100,loan=price-down;
 const r=num('rate')/100/12,n=360;
 const pi=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
