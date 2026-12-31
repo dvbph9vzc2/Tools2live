@@ -65,8 +65,8 @@
 <script src="/assets/app.js"></script>
 <script>function calc(){let bal=num('start');
 const r=num('apy')/100/12;
-for(let m=0;m<num('years')*12;m++)bal=bal*(1+r)+num('monthly');
-const deposited=num('start')+num('monthly')*num('years')*12;
+for(let m=0;m<Math.max(0,Math.min(100,num('years')))*12;m++)bal=bal*(1+r)+num('monthly');
+const deposited=num('start')+num('monthly')*Math.max(0,Math.min(100,num('years')))*12;
 $('final').textContent=fmt$(bal);
 $('deposited').textContent=fmt$(deposited);
 $('interest').textContent=fmt$(bal-deposited);}
